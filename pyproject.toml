@@ -1,0 +1,51 @@
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[project]
+name = "pr-set-pdeathsig"
+version = "1.0.0"
+
+[dependency-groups]
+dev = ["pdm-backend"]
+
+[tool.pdm.build]
+excludes = ["*"]
+source-includes = ["pr-set-pdeathsig.c"]
+
+[tool.pdm.build.wheel-data]
+scripts = ["${BUILD_DIR}/pr-set-pdeathsig"]
+
+[tool.uv]
+cache-keys = ["pyproject.toml", "pdm_build.py", "pr-set-pdeathsig.c"]
+
+[tool.ruff]
+line-length = 150
+output-format = "concise"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "W191", # tab-indentation - conflicts with formatter
+    "E111", # indentation-with-invalid-multiple - conflicts with formatter
+    "E114", # indentation-with-invalid-multiple-comment - conflicts with formatter
+    "E117", # over-indented - conflicts with formatter
+    "D206", # indent-with-spaces - conflicts with formatter
+    "D300", # triple-single-quotes - conflicts with formatter
+    "Q000", # bad-quotes-inline-string - conflicts with formatter
+    "Q001", # bad-quotes-multiline-string - conflicts with formatter
+    "Q002", # bad-quotes-docstring - conflicts with formatter
+    "Q003", # avoidable-escaped-quote - conflicts with formatter
+    "COM812", # missing-trailing-comma - conflicts with formatter
+    "COM819", # prohibited-trailing-comma - conflicts with formatter
+    "E501", # line-too-long - see formatter documentation
+
+    "CPY", # linter: flake8-copyright
+    "D", # linter: pydocstyle
+
+    "S603", # subprocess-without-shell-equals-true
+]
+
+[tool.ruff.format]
+preview = true
+quote-style = "single"
