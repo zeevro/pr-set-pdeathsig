@@ -1,7 +1,3 @@
-[build-system]
-requires = ["pdm-backend"]
-build-backend = "pdm.backend"
-
 [project]
 name = "pr-set-pdeathsig"
 version = "1.0.0"
@@ -9,15 +5,16 @@ version = "1.0.0"
 [dependency-groups]
 dev = ["pdm-backend"]
 
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
 [tool.pdm.build]
 excludes = ["*"]
 source-includes = ["pr-set-pdeathsig.c"]
 
 [tool.pdm.build.wheel-data]
 scripts = ["${BUILD_DIR}/pr-set-pdeathsig"]
-
-[tool.uv]
-cache-keys = ["pyproject.toml", "pdm_build.py", "pr-set-pdeathsig.c"]
 
 [tool.ruff]
 line-length = 150
@@ -49,3 +46,11 @@ ignore = [
 [tool.ruff.format]
 preview = true
 quote-style = "single"
+
+[tool.tombi.format.rules]
+indent-width = 4
+line-width = 120
+trailing-comment-space-width = 1
+
+[tool.uv]
+cache-keys = ["pyproject.toml", "pdm_build.py", "pr-set-pdeathsig.c"]
